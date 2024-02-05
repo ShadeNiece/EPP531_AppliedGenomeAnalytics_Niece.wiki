@@ -27,3 +27,9 @@ cat *.txt | grep ">" | wc -l
 ```
 bash script.sh
 ```
+
+* This resulted in the following output that tells us we have 15 sequences
+```
+(base) [lwy647@sphinx exercise_1]$ bash script.sh
+15
+```
