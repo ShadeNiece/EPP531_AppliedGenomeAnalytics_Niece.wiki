@@ -1,0 +1,29 @@
+## 1. Login to Sphinx and make directories
+```
+ssh lwy647@sphinx.ag.utk.edu
+cd /pickett_sphinx/projects/EPP531_AGA
+mkdir niece
+cd niece
+mkdir exercise_1
+cd exercise_1
+```
+
+## 2. Download fasta files to local desktop and secure copy to Sphinx
+```
+scp *.txt 'lwy647@sphinx.ag.utk.edu:/pickett_sphinx/projects/EPP531_AGA/niece/exercise_1'
+```
+
+## 3. Go back to Sphinx and make nano script to count number of sequences in fasta files
+```
+cd /pickett_sphinx/projects/EPP531_AGA/niece/exercise_1
+```
+
+```
+nano script.sh
+grep ">" *.txt | wc -l
+```
+
+## 4. Run script using bash
+```
+bash script.sh
+```
