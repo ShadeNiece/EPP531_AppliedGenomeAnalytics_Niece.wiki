@@ -20,7 +20,7 @@ cd /pickett_sphinx/projects/EPP531_AGA/niece/exercise_1
 
 ```
 nano script.sh
-grep ">" *.txt | wc -l
+cat *.txt | grep ">" | wc -l
 ```
 
 ## 4. Run script using bash
