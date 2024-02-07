@@ -114,7 +114,8 @@ This showed rpmG-2 and polC-2 that have a "-" in their name
 
 ### 21. Edit the file named "mgGenes.txt" in the text editor and repeat step 17 & 18 and count the number of genes again
 ```
-
+nano mgGenes.txt
+I then manually deleted the dashes then control s and control x to save
 ```
 
 ### 22. Extract the "+" genes excluding the gene names into new file "Plus_genes.txt"
