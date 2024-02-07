@@ -55,56 +55,67 @@ scp Myfile_1.txt 'lwy647@sphinx.ag.utk.edu:/pickett_sphinx/projects/EPP531_AGA/n
 ```
 
 ### 11. Download the data onto your computer
+I just manually downloaded the data directory from the google drive onto my local directory, whose path is:
 ```
-
+/Users/sniece/Desktop/Applied Genome Analytics/Lab_1
 ```
 
 ### 12. Import the folder to the current working directory
 ```
-
+scp -r data/ 'lwy647@sphinx.ag.utk.edu:/pickett_sphinx/projects/EPP531_AGA/niece/Commandline_Lab'
 ```
 
 ### 13. Count the number of files in the folder
 ```
-
+ls | wc -l
 ```
+This shows 3 files in the `data` directory
 
 ### 14. Peek into the file named "mgGenes.txt"
 ```
-
+less mgGenes.txt
 ```
 
 ### 15. Count the number of genes in the file named "mgGenes.txt"
 ```
-
+cat mgGenes.txt | grep "MG" | wc -l
 ```
+This shows 525
 
 ### 16. List the first 10 and last 10 lines of the file "mgGenes.txt"
 ```
-
+head -n 10 mgGenes.txt
+tail -n 10 mgGenes.txt
 ```
 
 ### 17. Count the number of genes on positive strand of "mgGenes.txt"
 ```
-
+cat mgGenes.txt | grep "+" | wc -l
 ```
+This shows 299
 
 ### 18. Count the number of genes on negative strand of "mgGenes.txt"
 ```
-
+cat mgGenes.txt | grep "-" | wc -l
 ```
+This shows 227
 
 ### 19. Compare it to the number of genes
 ```
-
+x=$((299+227)); echo $x
 ```
+This gives 526. Original count was 525, so one is being counted twice.
 
 ### 20. Find the flaw
 ```
-
+cut -f 5 mgGenes.txt | grep "-"
 ```
+This showed rpmG-2 and polC-2 that have a "-" in their name
 
 ### 21. Edit the file named "mgGenes.txt" in the text editor and repeat step 17 & 18 and count the number of genes again
+```
+
+```
 
 ### 22. Extract the "+" genes excluding the gene names into new file "Plus_genes.txt"
 ```
