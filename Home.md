@@ -1,1 +1,1 @@
-Welcome to the Niece_EPP531_Applied-Genome-Analytics wiki!
+Welcome to the Niece_EPP531_AppliedGenomeAnalytics wiki!
