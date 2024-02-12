@@ -151,5 +151,5 @@ MG_228	274653	275135	+	dhfR
 
 ### 26. Exit the screen
 ```
-screen -D 456527
+exit 456527
 ```
