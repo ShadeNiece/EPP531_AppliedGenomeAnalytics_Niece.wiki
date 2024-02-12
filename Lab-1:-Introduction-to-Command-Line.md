@@ -120,26 +120,36 @@ I then manually deleted the dashes then control s and control x to save
 
 ### 22. Extract the "+" genes excluding the gene names into new file "Plus_genes.txt"
 ```
-
+cut -f 1-4 mgGenes.txt | grep "+" > Plus_genes.txt
 ```
 
 ### 23. Extract the "-" genes excluding the gene names into new file "Minus_genes.txt"
 ```
-
+cut -f 1-4 mgGenes.txt | grep "-" > Minus_genes.txt
 ```
 
 ### 24. Count the number of genes again in both files
 ```
+cat Plus_genes.txt | grep "+" | wc -l
+cat Minus_genes.txt | grep "-" | wc -l
+```
+299
+
+226
 
 ```
+x=$((299+226)); echo $x
+```
+525, so we're good now
 
 ### 25. Extract line 250 from the file "mgGenes.txt"
 ```
-
+head -n 250 mgGenes.txt | tail -n 1
 ```
+MG_228	274653	275135	+	dhfR
 
 
 ### 26. Exit the screen
 ```
-
+screen -D 456527
 ```
