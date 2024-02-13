@@ -90,12 +90,34 @@ blastp -query ../Commandline_Lab/data/mgProteome.fasta -db zebrafish.1.protein.f
 nano zebra_vs_mg.txt
 ```
 Here is an example of the output:
+
 <img width="635" alt="image" src="https://github.com/ShadeNiece/Niece_EPP531_AppliedGenomeAnalytics/assets/115371111/e83969d5-bf3e-4655-9dcb-5aa0fb2299d0">
 
 
 ### 10. Run the same commands using the program, "Diamond" with Zebrafish and Arabidopsis
+1. I'm making a new directory to hold all the diamond output separately
 ```
 mkdir diamond
 cd diamond
+```
+
+2. Check what diamond versions exist and load
+```
 spack list diamond
+spack load diamond@2.0.4
+```
+
+3. Check that diamond is properly loaded by typing the help command
+```
+diamond help
+```
+
+4. Make a Diamond protein database (I referenced [Diamond's documentation](https://github.com/bbuchfink/diamond/wiki) to see what the specific flags were)
+```
+diamond makedb --in ../zebrafish.1.protein.faa --db prot
+```
+
+5. Run Diamond using blastp to compare "mgProteome.fasta" peptide sequence to the Zebrafish database
+```
+diamond blastp --db prot.dmnd --query ../../Commandline_Lab/data/mgProteome.fasta --threads 5 --out diamond_zebra_vs_mg.txt
 ```
