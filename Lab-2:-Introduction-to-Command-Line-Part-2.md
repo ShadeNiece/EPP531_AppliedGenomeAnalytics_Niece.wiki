@@ -114,10 +114,14 @@ diamond help
 
 4. Make a Diamond protein database (I referenced [Diamond's documentation](https://github.com/bbuchfink/diamond/wiki) to see what the specific flags were)
 ```
-diamond makedb --in ../zebrafish.1.protein.faa --db prot
+diamond makedb --in ../zebrafish.1.protein.faa --db zebrafish_prot_db
 ```
 
 5. Run Diamond using blastp to compare "mgProteome.fasta" peptide sequence to the Zebrafish database
 ```
-diamond blastp --db prot.dmnd --query ../../Commandline_Lab/data/mgProteome.fasta --threads 5 --out diamond_zebra_vs_mg.txt
+diamond blastp --db zebrafish_prot_db.dmnd --query ../Araport11_pep_20220914 --threads 40 --out diamond_zebra_vs_arabidopsis.txt
 ```
+* Here is a screenshot of the output showing all the BLAST matches:
+
+
+
