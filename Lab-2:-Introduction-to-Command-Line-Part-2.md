@@ -117,28 +117,45 @@ diamond help
 diamond makedb --in ../zebrafish.1.protein.faa --db zebrafish_prot_db
 ```
 
-5. Run Diamond using blastp to compare "mgProteome.fasta" peptide sequence to the Zebrafish database
+5. Run Diamond using blastp to compare the "Araport11_pep_20220914" peptide sequences to the Zebrafish database
 ```
 diamond blastp --db zebrafish_prot_db.dmnd --query ../Araport11_pep_20220914 --threads 10 --out diamond_zebra_vs_arabidopsis.txt
 ```
 * This gave the following error: "Error: Error reading input stream at line 333236: Invalid character ( ) in sequence"
 * It appears that there is something wrong with this sequence so lets look
 
-6. Look into Lin 333326 to see what's throwing the error above.
+6. Look into line 333326 to see what's throwing the error above.
 ```
 cd ../
 head -n 333236 Araport11_pep_20220914 | tail -n 1
 ```
 The sequence looks like this:
 
-MDLIKYFTFSMIIFILGIWGILLNRRNILIMLMSIELMLLAVNL NFLVFSVSLDDMMGQVFALLVLTVAAAESAIGLAIFVITFRVRGTIAVEFINSIQG
+"MDLIKYFTFSMIIFILGIWGILLNRRNILIMLMSIELMLLAVNL NFLVFSVSLDDMMGQVFALLVLTVAAAESAIGLAIFVITFRVRGTIAVEFINSIQG"
 
 * It looks like there's a space in the middle of the sequence that may just need to be removed. Let's try that.
 
 7. Use nano to edit the sequence at line 333326 and remove the space.
 ```
+nano run_Araport11_pep_20220914_correction.sh
 
+in=$(echo MDLIKYFTFSMIIFILGIWGILLNRRNILIMLMSIELMLLAVNL NFLVFSVSLDDMMGQVFALLVLTVAAAESAIGLAIFVITFRVRGTIAVEFINSIQG)
+out=$(echo MDLIKYFTFSMIIFILGIWGILLNRRNILIMLMSIELMLLAVNLNFLVFSVSLDDMMGQVFALLVLTVAAAESAIGLAIFVITFRVRGTIAVEFINSIQG)
+
+sed "s/$in/$out/" Araport11_pep_20220914 > Araport11_pep_20220914_corrected
 ```
+* I used stream editor to take the input sequence and substitute it with the specified output sequence and saved that into a new file named `Araport11_pep_20220914_corrected`.
+
+8. Re-run Diamond using blastp to compare the "Araport11_pep_20220914" peptide sequences to the Zebrafish database
+```
+cd diamond
+diamond blastp --db zebrafish_prot_db.dmnd --query ../Araport11_pep_20220914_corrected --threads 10 --out diamond_zebra_vs_arabidopsis.txt
+```
+* Diamond only took a few seconds to run
+* Reported 177328 pairwise alignments
+* Here is an example of the output:
+
+<img width="777" alt="image" src="https://github.com/ShadeNiece/Niece_EPP531_AppliedGenomeAnalytics/assets/115371111/21fd1f4a-b16f-4d32-896a-cfa9984b12bc">
 
 
 
