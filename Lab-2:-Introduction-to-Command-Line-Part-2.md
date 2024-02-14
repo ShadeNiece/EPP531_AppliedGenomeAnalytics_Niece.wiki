@@ -119,20 +119,27 @@ diamond makedb --in ../zebrafish.1.protein.faa --db zebrafish_prot_db
 
 5. Run Diamond using blastp to compare "mgProteome.fasta" peptide sequence to the Zebrafish database
 ```
-diamond blastp --db zebrafish_prot_db.dmnd --query ../Araport11_pep_20220914 --threads 40 --out diamond_zebra_vs_arabidopsis.txt
+diamond blastp --db zebrafish_prot_db.dmnd --query ../Araport11_pep_20220914 --threads 10 --out diamond_zebra_vs_arabidopsis.txt
 ```
 * This gave the following error: "Error: Error reading input stream at line 333236: Invalid character ( ) in sequence"
 * It appears that there is something wrong with this sequence so lets look
 
 6. Look into Lin 333326 to see what's throwing the error above.
 ```
+cd ../
 head -n 333236 Araport11_pep_20220914 | tail -n 1
 ```
 The sequence looks like this:
 
 MDLIKYFTFSMIIFILGIWGILLNRRNILIMLMSIELMLLAVNL NFLVFSVSLDDMMGQVFALLVLTVAAAESAIGLAIFVITFRVRGTIAVEFINSIQG
 
-* So it looks like there's a space in the middle of the sequence that may just need to be removed. Let's try that
+* It looks like there's a space in the middle of the sequence that may just need to be removed. Let's try that.
+
+7. Use nano to edit the sequence at line 333326 and remove the space.
+```
+
+```
+
 
 
 
