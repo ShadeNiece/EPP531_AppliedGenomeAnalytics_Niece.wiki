@@ -33,25 +33,64 @@ ln -s /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/sassafras/raw_data/Hi-C/
 ```
 md5sum .pbi
 cat .md5
+```
 
 ## 5. HiFi longQC
-1. Navigate to new directory
+
+Navigate to new directory
 ```
 cd ../
 mkdir 02_longqc
 cd 02_longqc
 ```
-2. Edit and save bash script to run longqc through singularity
-Open bash script
-`nano ~/.bashrc`
-Add at the end of bash script
-`export PATH=$PATH:/pickett_shared/software/apptainer_unprivileged/bin/`
-Save change
-`source ~/.bashrc`
-Test longqc
-`apptainer exec -B $PWD /sphinx_local/images/longqc_latest.sif* longQC.py --version`
-Create screen to run longqc
-`screen -S run_longqc`
-Run longqc
-`apptainer exec -B $PWD /sphinx_local/images/longqc_latest.sif* longQC.py sampleqc -x pb-hifi -p 4 -o longqc_out/ ../01_data/m84109_240206_204137_s2.hifi_reads.bc2017.bam`
 
+Edit and save bash script to run longqc through singularity
+1. Open bash script
+```
+nano ~/.bashrc
+```
+
+2. Add at the end of bash script
+```
+export PATH=$PATH:/pickett_shared/software/apptainer_unprivileged/bin/
+```
+
+3. Save change
+```
+source ~/.bashrc
+```
+
+4. Test longqc
+```
+apptainer exec -B $PWD /sphinx_local/images/longqc_latest.sif* longQC.py --version
+```
+
+Create screen to run longqc
+```
+screen -S run_longqc
+```
+
+Run longqc
+```
+apptainer exec -B $PWD /sphinx_local/images/longqc_latest.sif* longQC.py sampleqc -x pb-hifi -p 4 -o longqc_out/ ../01_data/m84109_240206_204137_s2.hifi_reads.bc2017.bam
+```
+* Want mean and variance to be the same
+* There should be a sharp GC content curve (ideal GC content ~ 35-35%)
+* Multiple GC content peaks indicates presence of more than one peak
+* Flanking region peak needs to be around 0 for the 5' and 3' end graphs
+* Sequence complexity: varies but generally 0.2-0.4 unless looking at hybrid or highly heterogeneous organism, which would be higher
+
+
+## 6. Convert BAM to fastq
+Spack load samtools
+```
+cd ../01_data
+spack list samtools
+spack load samtools
+spack load samtools@1.15.1
+```
+
+```
+samtools bam2fq m84109_240206_204137_s2.hifi_reads.bc2017.bam > sassafras_samtools_HiFI_reads.fq
+```
+You can exit screen here
