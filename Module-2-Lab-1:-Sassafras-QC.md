@@ -29,7 +29,7 @@ ln -s /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/sassafras/raw_data/Hi-C/
 ln -s /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/sassafras/raw_data/Hi-C/results/salbidum01_1334140/Hi-C/salbidum01_1334141_S3HiC_R2.fastq.gz .
 ```
 
-## 4. 
+## 4. Make sure all data is present
 ```
 md5sum .pbi
 cat .md5
@@ -94,3 +94,21 @@ spack load samtools@1.15.1
 samtools bam2fq m84109_240206_204137_s2.hifi_reads.bc2017.bam > sassafras_samtools_HiFI_reads.fq
 ```
 You can exit screen here
+
+
+## 7. Hi-C fastqc
+Make new directory
+```
+cd /pickett_sphinx/projects/EPP531_AGA/niece/sassafras
+mkdir 03_fastq
+cd 03_fastqc
+```
+
+Spack load fastqc
+```
+spack load fastqc
+```
+Run fastqc
+```
+fastqc *fastq.gz -o Hi-C_fastqc
+```
