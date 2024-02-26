@@ -72,7 +72,11 @@ screen -S run_longqc
 
 Run longqc
 ```
-apptainer exec -B $PWD /sphinx_local/images/longqc_latest.sif* longQC.py sampleqc -x pb-hifi -p 4 -o longqc_out/ ../01_data/m84109_240206_204137_s2.hifi_reads.bc2017.bam
+nano run_lonqc.sh
+```
+
+```
+apptainer exec -B $PWD /sphinx_local/images/longqc_latest.sif* longQC.py sampleqc -x pb-hifi -p 10 -o longqc_out/ ../01_data/m84109_240206_204137_s2.hifi_reads.bc2017.bam
 ```
 * Want mean and variance to be the same
 * There should be a sharp GC content curve (ideal GC content ~ 35-35%)
