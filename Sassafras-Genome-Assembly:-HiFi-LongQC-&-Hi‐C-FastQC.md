@@ -1,4 +1,4 @@
-# Sassafras QC
+# Sassafras HiFi LongQC (version )
 ## 1. Login to Sphinx and go to desired directory and make directory to work in.
 ```
 cd /pickett_sphinx/projects/EPP531_AGA/niece
@@ -12,7 +12,7 @@ mkdir 01_data
 cd 01_data
 ```
 
-## 3. Symbolically link HiFi and Hi-C data
+## 3. Symbolically link HiFi and Hi-C data from Lav's directory
 
 HiFi data:
 
@@ -35,7 +35,7 @@ md5sum .pbi
 cat .md5
 ```
 
-## 5. HiFi longQC (02_longqc)
+## 5. HiFi LongQC (02_longqc)
 
 Navigate to new directory
 ```
@@ -103,7 +103,7 @@ samtools bam2fq m84109_240206_204137_s2.hifi_reads.bc2017.bam > sassafras_samtoo
 ```
 You can exit screen here
 
-
+# Sassafras Hi-C FastQC (version )
 ## 7. Hi-C fastqc (03_hic_fastqc)
 Make new directory
 ```
