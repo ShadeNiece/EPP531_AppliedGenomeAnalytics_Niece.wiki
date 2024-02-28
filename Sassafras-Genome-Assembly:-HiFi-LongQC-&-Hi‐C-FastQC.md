@@ -104,38 +104,39 @@ samtools bam2fq m84109_240206_204137_s2.hifi_reads.bc2017.bam > sassafras_samtoo
 You can exit screen here
 
 # Sassafras Hi-C FastQC (version )
-## 7. Hi-C fastqc (03_hic_fastqc)
-Make new directory
+## Hi-C fastqc (03_hic_fastqc)
+1. Make new directory
 ```
 cd /pickett_sphinx/projects/EPP531_AGA/niece/sassafras
 mkdir 03_hic_fastq
 cd 03_hic_fastqc
 ```
 
-Spack load fastqc
+2. Spack load fastqc
 ```
 spack load fastqc
 ```
 
-Make fastqc script:
+3. Make fastqc script:
 ```
 nano run_hic_fastqc.sh
 ```
 
-Run fastqc
+4. Run fastqc
 ```
 fastqc ../01_data/*fastq.gz -o Hi-C_fastqc
 ```
 
+# Sassafras hifiasm (version )
+## Downsample the HiFi reads to 30X
 
-## 8. Downsample the HiFi reads to 30X
-```
-# spack load seqtk
-# seqtk sample -s100 <input.fq> <no. sequences> > <new_name.fq>
-```
-
+1. Spack load seqtk
 ```
 spack load seqtk
+```
+
+2. Run seqtk to downsample
+```
 seqtk sample -s100 sassafras_samtools_HiFi_reads.fq 1587470 > sassafras_30x_hifi.fq
 ```
 * `-s100`: randomize 
