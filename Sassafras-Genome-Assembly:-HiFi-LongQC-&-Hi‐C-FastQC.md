@@ -85,8 +85,15 @@ Information about longQC interpretation:
 * Multiple GC content peaks indicates presence of more than one peak
 * Flanking region peak needs to be around 0 for the 5' and 3' end graphs
 * Sequence complexity: varies but generally 0.2-0.4 unless looking at hybrid or highly heterogeneous organism, which would be higher
+ 
+Secure copy the output to your local desktop to view:
+```
+cd /Users/sniece/Desktop/EPP531_applied_genome_analytics/sassafrass_genome
+scp 'lwy647@sphinx.ag.utk.edu:/pickett_sphinx/projects/EPP531_AGA/niece/sassafras/03_hic_fastqc/longqc_out/' .
+```
 
 LongQC Output examples:
+
 
 
 ## 6. Convert BAM to fastq (01_data)
