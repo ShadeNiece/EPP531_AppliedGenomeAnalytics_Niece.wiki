@@ -128,7 +128,7 @@ fastqc ../01_data/*fastq.gz -o Hi-C_fastqc
 ```
 
 
-## 4. Downsample the HiFi reads to 30X
+## 8. Downsample the HiFi reads to 30X
 ```
 # spack load seqtk
 # seqtk sample -s100 <input.fq> <no. sequences> > <new_name.fq>
