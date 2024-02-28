@@ -35,7 +35,7 @@ md5sum .pbi
 cat .md5
 ```
 
-## 5. HiFi longQC
+## 5. HiFi longQC (02_longqc)
 
 Navigate to new directory
 ```
@@ -65,28 +65,31 @@ source ~/.bashrc
 apptainer exec -B $PWD /sphinx_local/images/longqc_latest.sif* longQC.py --version
 ```
 
+5. Run longqc
+
 Create screen to run longqc
 ```
 screen -S run_longqc
 ```
 
-Run longqc
 ```
 nano run_lonqc.sh
 ```
 
 ```
-apptainer exec -B "$PWD,/pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/sassafras/raw_data/PacBioHiFi" /sphinx_local/images/longqc_latest.sif* longQC.py sampleqc -x pb-hifi -p 4 -o longqc_out/ /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/sassafras/raw_data/PacBioHiFi/m84109_240206_204137_s2.hifi_reads.bc2017.bam
+apptainer exec -B $PWD,/pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/sassafras/raw_data/PacBioHiFi /sphinx_local/images/longqc_latest.sif* longQC.py sampleqc -x pb-hifi -p 4 -o longqc_out/ /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/sassafras/raw_data/PacBioHiFi/m84109_240206_204137_s2.hifi_reads.bc2017.bam
 ```
+Information about longQC interpretation:
 * Want mean and variance to be the same
 * There should be a sharp GC content curve (ideal GC content ~ 35-35%)
 * Multiple GC content peaks indicates presence of more than one peak
 * Flanking region peak needs to be around 0 for the 5' and 3' end graphs
 * Sequence complexity: varies but generally 0.2-0.4 unless looking at hybrid or highly heterogeneous organism, which would be higher
 
+LongQC Output examples:
 
 
-## 6. Convert BAM to fastq
+## 6. Convert BAM to fastq (01_data)
 Spack load samtools
 ```
 cd ../01_data
@@ -101,21 +104,27 @@ samtools bam2fq m84109_240206_204137_s2.hifi_reads.bc2017.bam > sassafras_samtoo
 You can exit screen here
 
 
-## 7. Hi-C fastqc
+## 7. Hi-C fastqc (03_hic_fastqc)
 Make new directory
 ```
 cd /pickett_sphinx/projects/EPP531_AGA/niece/sassafras
-mkdir 03_fastq
-cd 03_fastqc
+mkdir 03_hic_fastq
+cd 03_hic_fastqc
 ```
 
 Spack load fastqc
 ```
 spack load fastqc
 ```
+
+Make fastqc script:
+```
+nano run_hic_fastqc.sh
+```
+
 Run fastqc
 ```
-fastqc *fastq.gz -o Hi-C_fastqc
+fastqc ../01_data/*fastq.gz -o Hi-C_fastqc
 ```
 
 
@@ -130,6 +139,4 @@ spack load seqtk
 seqtk sample -s100 sassafras_samtools_HiFi_reads.fq 1587470 > sassafras_30x_hifi.fq
 ```
 * `-s100`: randomize 
-* no. sequences = (5450316/103)*30x coverage = 1587470
-
-
+* `1587470`: no. sequences = (total bases/current coverage)* desired coverage = (5450316/103)*30x coverage = 1587470
