@@ -76,13 +76,14 @@ nano run_lonqc.sh
 ```
 
 ```
-apptainer exec -B $PWD /sphinx_local/images/longqc_latest.sif* longQC.py sampleqc -x pb-hifi -p 10 -o longqc_out/ ../01_data/m84109_240206_204137_s2.hifi_reads.bc2017.bam
+apptainer exec -B "$PWD,/pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/sassafras/raw_data/PacBioHiFi" /sphinx_local/images/longqc_latest.sif* longQC.py sampleqc -x pb-hifi -p 4 -o longqc_out/ /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/sassafras/raw_data/PacBioHiFi/m84109_240206_204137_s2.hifi_reads.bc2017.bam
 ```
 * Want mean and variance to be the same
 * There should be a sharp GC content curve (ideal GC content ~ 35-35%)
 * Multiple GC content peaks indicates presence of more than one peak
 * Flanking region peak needs to be around 0 for the 5' and 3' end graphs
 * Sequence complexity: varies but generally 0.2-0.4 unless looking at hybrid or highly heterogeneous organism, which would be higher
+
 
 
 ## 6. Convert BAM to fastq
