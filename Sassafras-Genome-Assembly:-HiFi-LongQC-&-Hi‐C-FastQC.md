@@ -142,7 +142,18 @@ seqtk sample -s100 sassafras_samtools_HiFi_reads.fq 1587470 > sassafras_30x_hifi
 * `-s100`: randomize 
 * `1587470`: no. sequences = (total bases/current coverage)* desired coverage = (5450316/103)*30x coverage = 1587470
 
-## 2. Run hifiasm (version )
+## 2. Run hifiasm with Hi-C data (version )
+
+```
+nano run_hifiasm.sh
 ```
 
+```
+/sphinx_local/software/hifiasm/hifiasm \
+-o Sassafras_V1.0_with_Hi-C \
+-t 3 \
+--hg-size 800m \
+--h1 ../01_data/salbidum01_1334141_S3HiC_R1.fastq.gz \
+--h2 ../01_data/salbidum01_1334141_S3HiC_R2.fastq.gz \
+../01_data/sassafras_samtools_HiFI_reads.fq
 ```
