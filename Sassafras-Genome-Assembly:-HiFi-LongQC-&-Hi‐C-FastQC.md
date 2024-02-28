@@ -127,17 +127,22 @@ nano run_hic_fastqc.sh
 fastqc ../01_data/*fastq.gz -o Hi-C_fastqc
 ```
 
-# Sassafras hifiasm (version )
-## Downsample the HiFi reads to 30X
+# Sassafras hifiasm (04_hifiasm)
+## 1. Downsample the HiFi reads to 30X
 
-1. Spack load seqtk
+Spack load seqtk
 ```
 spack load seqtk
 ```
 
-2. Run seqtk to downsample
+Run seqtk to downsample
 ```
 seqtk sample -s100 sassafras_samtools_HiFi_reads.fq 1587470 > sassafras_30x_hifi.fq
 ```
 * `-s100`: randomize 
 * `1587470`: no. sequences = (total bases/current coverage)* desired coverage = (5450316/103)*30x coverage = 1587470
+
+## 2. Run hifiasm (version )
+```
+
+```
