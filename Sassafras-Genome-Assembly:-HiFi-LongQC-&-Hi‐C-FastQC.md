@@ -1,4 +1,4 @@
-# Sassafras HiFi LongQC (version )
+# Sassafras HiFi LongQC (02_longqc)
 ## 1. Login to Sphinx and go to desired directory and make directory to work in.
 ```
 cd /pickett_sphinx/projects/EPP531_AGA/niece
@@ -35,7 +35,7 @@ md5sum .pbi
 cat .md5
 ```
 
-## 5. HiFi LongQC (02_longqc)
+## 5. HiFi LongQC (version )
 
 Navigate to new directory
 ```
@@ -103,7 +103,7 @@ samtools bam2fq m84109_240206_204137_s2.hifi_reads.bc2017.bam > sassafras_samtoo
 ```
 You can exit screen here
 
-# Sassafras Hi-C FastQC (version )
+# Sassafras Hi-C FastQC (03_hic_fastq)
 ## Hi-C fastqc (03_hic_fastqc)
 1. Make new directory
 ```
@@ -122,7 +122,7 @@ spack load fastqc
 nano run_hic_fastqc.sh
 ```
 
-4. Run fastqc
+4. Run fastqc (version )
 ```
 fastqc ../01_data/*fastq.gz -o Hi-C_fastqc
 ```
