@@ -71,7 +71,7 @@ stop_codon 25369
 ### Run BUSCO on the protein fasta file.
 The protein.fa file is located here:
 ```
-/pickett_sphinx/projects/EPP531_AGA/niece/redbud_braker/braker_hap2/GeneMark-ETP/
+/pickett_sphinx/projects/EPP531_AGA/niece/redbud_braker/braker_hap2
 ```
 
 ```
