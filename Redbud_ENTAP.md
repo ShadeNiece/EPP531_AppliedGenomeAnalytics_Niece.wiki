@@ -1,3 +1,6 @@
+### Background
+We are going to be running EnTAP, which will perform functional annotation of the protein fasta we made using BRAKER3. The EnTAP documentation can be found [here](https://github.com/harta55/EnTAP) for more information. 
+
 ### Working directory
 ```
 /pickett_sphinx/projects/EPP531_AGA/niece/redbud_entap
