@@ -54,6 +54,12 @@ singularity exec -B $PWD /sphinx_local/images/braker3_latest.sif braker.pl --gen
 --species=Ccanadensis
 ```
 
+### Run BRAKER3
+```
+screen -S run_braker
+bash run_braker3.sh
+```
+
 ### Check the stats on gff3 file.
 ```
 cat braker.gff3 | awk '{a[$3]++}END{for(k in a){print k,a[k]}}'
