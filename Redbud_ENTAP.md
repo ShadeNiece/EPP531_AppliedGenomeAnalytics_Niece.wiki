@@ -1,12 +1,14 @@
-copy 'braker.aa' file to new folder and rename:
+Copy 'braker.aa' file to new folder and rename:
 ```
 mkdir redbud_entap
 cd redbud_entap
-cp .
+cp /pickett_sphinx/projects/EPP531_AGA/niece/redbud_braker/braker_hap2/braker.aa .
 ```
 
-Rename
+Rename `braker.aa` to `Ccanadensis_protein_hap1.fasta`
+```
 mv braker.aa Ccanadensis_protein_hap1.fasta
+```
 
 
 Load required dependencies
@@ -16,3 +18,13 @@ spack load rsem
 spack load interproscan
 spack load transdecoder
 ````
+
+Run EnTAP
+```
+/sphinx_local/software/EnTAP-1.0.0/bin/EnTAP \
+--runP \
+-i Ccanadensis_protein_hap1.fasta \
+--ini /sphinx_local/software/EnTAP-1.0.0/entap_config_Oct2023.ini \
+-d /sphinx_local/software/EnTAP-1.0.0/bin/uniprot_sprot.dmnd \
+-t 5
+```
