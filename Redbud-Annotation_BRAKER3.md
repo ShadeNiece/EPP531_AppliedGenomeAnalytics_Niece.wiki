@@ -73,7 +73,7 @@ The protein.fa file is located here:
 ```
 /pickett_sphinx/projects/EPP531_AGA/niece/redbud_braker/braker_hap2/braker.aa
 ```
-
+Run BUSCO on the protein fasta file:
 ```
-
+singularity exec -B $PWD /sphinx_local/images/ezlabgva-busco-v5.6.1_cv1.img busco -i braker.aa -m proteins -l embryophyta -c 5 -o busco_results
 ```
