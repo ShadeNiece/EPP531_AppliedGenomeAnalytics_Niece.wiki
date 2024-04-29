@@ -21,6 +21,10 @@ spack load transdecoder
 
 Run EnTAP
 ```
+screen -S run_entap
+```
+
+```
 /sphinx_local/software/EnTAP-1.0.0/bin/EnTAP \
 --runP \
 -i Ccanadensis_protein_hap1.fasta \
