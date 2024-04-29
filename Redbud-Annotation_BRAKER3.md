@@ -1,6 +1,12 @@
 ### Background
 We are running BRAKER3 to perform genome annotation on the Redbud (Cercis canadensis) genome.
 
+
+### Working directory
+```
+/pickett_sphinx/projects/EPP531_AGA/niece/redbud_braker
+```
+
 ### Input files for BRAKER3 (I copied Lav's files).
 ```
 cp /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/Syri/Redbud_Ragtag_Salsa_Hap2.masked.fasta .
