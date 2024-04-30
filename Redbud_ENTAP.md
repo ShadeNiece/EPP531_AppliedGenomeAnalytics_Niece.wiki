@@ -40,3 +40,8 @@ screen -S run_entap
 -d /sphinx_local/software/EnTAP-1.0.0/bin/uniprot_sprot.dmnd \
 -t 5
 ```
+
+Results will be contained in the `entap_outfiles` directory.
+```
+/pickett_sphinx/projects/EPP531_AGA/niece/redbud_entap/entap_outfiles
+```
