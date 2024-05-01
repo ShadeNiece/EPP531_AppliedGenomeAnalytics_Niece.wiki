@@ -45,3 +45,13 @@ Results will be contained in the `entap_outfiles` directory.
 ```
 /pickett_sphinx/projects/EPP531_AGA/niece/redbud_entap/entap_outfiles
 ```
+
+### Calculate the number of genes that were annotated using EnTAP:
+```
+grep '>' annotated_without_contam.faa | wc -l
+```
+Results: 24626
+Genes annotated using BRAKER3: 21716
+
+### Percentage of genes retained from structural annotation to functional annotation:
+(21716 / 24626)*100=88.18%
