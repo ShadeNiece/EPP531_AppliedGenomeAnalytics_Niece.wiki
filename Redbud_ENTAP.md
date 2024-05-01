@@ -51,6 +51,7 @@ Results will be contained in the `entap_outfiles` directory.
 grep '>' annotated_without_contam.faa | wc -l
 ```
 Results: 24626
+
 Genes annotated using BRAKER3: 21716
 
 ### Percentage of genes retained from structural annotation to functional annotation:
