@@ -1,0 +1,59 @@
+# Genome Assessment
+## BUSCO Analysis
+```
+mkdir busco
+cd busco
+```
+
+Symbolically link the fasta file to the current directory
+```
+ln -s /pickett_sphinx/projects/EPP531_AGA/niece/sassafras/04_hifiasm/sassafrass_v1.0_s55_4n.hic.p_ctg.fasta .
+```
+
+Check if BUSCO is loaded by singualirity
+```
+singularity exec -B $PWD /sphinx_local/images/ezlabgva-busco-v5.6.1_cv1.img busco --help
+```
+
+Run BUSCO
+```
+singularity exec -B $PWD /sphinx_local/images/ezlabgva-busco-v5.6.1_cv1.img busco -i sassafrass_v1.0_s55_4n.hic.p_ctg.fasta -m genome -l embryophyta -c 5 -o busco_results
+```
+
+## Remove Mitochondria and Chloroplast Genome
+```
+mkdir MT_CP_removal
+cd MT_CP_removal
+
+spack load minimap2
+```
+
+Make directory to hold organelle genomes
+```
+/lustre/isaac/proj/UTK0032/EPP_531_AppliedGenomeAnalytics/organelle_genomes/c.camphora_mitochondria.fasta
+/lustre/isaac/proj/UTK0032/EPP_531_AppliedGenomeAnalytics/organelle_genomes/s.albidum_chloroplast.fasta
+```
+
+Map your assembly to the chloroplast genome
+```
+minimap2 -t 5 -x asm5 c.camphora_mitochondria.fasta sassafrass_v1.0_s55_4n.hic.p_ctg.fasta > Alignment.paf
+```
+
+Copy the following python scripts to the current directory
+```
+cp /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/Busco/find_scaffolds_by_paf_coverage.py .
+cp /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/Busco/remove_contigs_by_name.py .
+```
+
+Find the list of mapping scaffolds
+```
+python3 find_scaffolds_by_paf_coverage.py Alignment.paf > Alignment_list.txt
+```
+
+Remove the mapping contigs
+```
+python remove_contigs_by_name.py Alignment_list.txt sassafrass_v1.0_s55_4n.hic.p_ctg.fasta
+mv sassafrass_v1.0_s55_4n.hic.p_ctg-CP_filtered.fasta
+```
+
+Use filtered fasta to remove mitochondrial sequences and rerun BUSCO.
