@@ -1,4 +1,4 @@
-# Hifiasm Assembly
+# Hifiasm Assembly & Stats
 ## Sassafras Chromosome Number: 2n = 48
 ## 1. Convert Hifiasm output to FASTA file
 
