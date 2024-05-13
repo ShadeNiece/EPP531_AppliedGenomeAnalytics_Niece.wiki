@@ -149,69 +149,370 @@ fastqc ../01_data/*fastq.gz -o Hi-C_fastqc
 
 
 # Sassafras hifiasm (04_hifiasm)
-## 1. Downsample the HiFi reads to 30X
+## 1. Downsample the HiFi reads
 
-Spack load seqtk
+To prepare the reads on ISAAC, I changed into my raw data directory and ran the following:
 ```
-spack load seqtk
+cd /lustre/isaac/proj/UTK0032/EPP_531_AppliedGenomeAnalytics/raw_data/PacBioHiFi
 ```
 
-Run seqtk to downsample
 ```
-seqtk sample -s100 sassafras_samtools_HiFi_reads.fq 1587470 > sassafras_30x_hifi.fq
+nano run_bam2fastq.qsh
 ```
+
+```
+bedtools bamtofastq -i m84109_240206_204137_s2.hifi_reads.bc2017.bam -fq sassafras_bedtools_HiFi_reads.fq
+```
+
+```
+bash run_bam2fastq.qsh
+```
+
+Next, link the reads into the seqtkk folder.
+```
+ln -s ../../raw_data/PacBioHiFi/sassafras_HiFi_reads.fq .
+```
+
+Run seqtk to downsample my reads to 30X as per the in-class exercise.
+```
+nano run_seqtk_downsample.qsh
+
+#!/bin/bash
+#SBATCH --job-name=seqtk
+#SBATCH --nodes=1
+#SBATCH --ntasks=20
+#SBATCH --mem=150G
+#SBATCH -A ACF-UTK0032
+#SBATCH --partition=campus-bigmem
+#SBATCH --qos=campus-bigmem
+#SBATCH --time=12:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=lwy647@vols.utk.edu
+
+eval "$(conda shell.bash hook)"
+conda activate seqtk
+
+seqtk sample \
+        -s100 \
+        sassafras_HiFi_reads.fq \
+        1587470.68 \
+        > sassafras_HiFi_reads_ds-30X.fq
+```
+
 * `-s100`: randomize 
 * `1587470`: no. sequences = (total bases/current coverage)* desired coverage = (5450316/103)*30x coverage = 1587470
 
-## 2. Genome assembly with HiFi data (no Hi-C)
-
 ```
-screen -S run_hifiasm_no_hic
+sbatch run_seqtk_downsample.qsh
 ```
 
+## 2. Hifiasm: diploid
+directory: `/lustre/isaac/proj/UTK0032/EPP_531_AppliedGenomeAnalytics/analysis/03_hifiasm_diploid`
+
+1. Link raw data:
 ```
-/sphinx_local/software/hifiasm/hifiasm \
--o Sassafras_V1.0_no_Hi-C \
--t 3 \
---hg-size 800m \
-sassafras_samtools_HiFI_reads.fq
+../../raw_data/Hi-C/results/salbidum01_1334140/Hi-C/salbidum01_1334141_S3HiC_R*.fastq.gz
+../../raw_data/PacBioHiFi/sassafras_HiFI_reads.fq
 ```
 
-## 3. Genome assembly with HiFi & Hi-C
+2. Run hifiasm on the following parameters to test two diploid assemblies.
+
+Test 1: `-u 1` and `-s 0.40`
+
+Test 2: `-u 1` and `-s 0.45`
 
 ```
-screen -S run_hifiasm_hic
+nano run_hifiasm.qsh
+
+#!/bin/bash
+#SBATCH --job-name=hifiasm
+#SBATCH --nodes=1
+#SBATCH --ntasks=30
+#SBATCH --mem=400G
+#SBATCH -A ACF-UTK0032
+#SBATCH --partition=condo-ut-genomics
+#SBATCH --qos=genomics
+#SBATCH --time=72:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=zsmith10@vols.utk.edu
+#SBATCH -o %x_%A_%a.out
+#SBATCH -e %x_%A_%a.err
+
+eval "$(conda shell.bash hook)"
+conda activate hifiasm
+
+hifi_reads=sassafras_HiFi_reads.fq
+hic_r1=salbidum01_1334141_S3HiC_R1.fastq.gz
+hic_r2=salbidum01_1334141_S3HiC_R2.fastq.gz
+outfile=sassafrass_v1.0
+
+echo "HiFi Reads: $hifi_reads"
+echo "ONT Reads: $ont_reads"
+echo "HiC Read 1: $hic_r1"
+echo "HiC Read 2: $hic_r2"
+
+hifiasm \
+        -o ${outfile}_s40_1700m_u \
+        -t 30 \
+        --hg-size 1700m \
+        -s 0.40 \
+        -u 1 \
+        --h1 $hic_r1 \
+        --h2 $hic_r2 \
+        $hifi_reads \
+        >& hifiasm_sassafrass_s40_1700m_u.log
+
+hifiasm \
+        -o ${outfile}_s45_1700m_u \
+        -t 30 \
+        --hg-size 1700m \
+        -s 0.45 \
+        -u 1 \
+        --h1 $hic_r1 \
+        --h2 $hic_r2 \
+        $hifi_reads \
+        >& hifiasm_sassafrass_s45_1700m_u.log
 ```
 
 ```
-nano run_hifiasm.sh
+sbatch run_hifiasm.qsh`
+```
+
+We then converted the GFA files to FASTA format with gfatools.
+```
+nano run_gfa2fasta.qsh
+
+for file in *.gfa
+do
+    outfile=$(basename $file | sed 's/.gfa/.fasta')
+    gfatools \
+        gfa2fa \
+        $file \
+        $outfile
+done
 ```
 
 ```
-/sphinx_local/software/hifiasm/hifiasm \
--o Sassafras_V1.0_with_Hi-C \
--t 3 \
---hg-size 800m \
---h1 ../01_data/salbidum01_1334141_S3HiC_R1.fastq.gz \
---h2 ../01_data/salbidum01_1334141_S3HiC_R2.fastq.gz \
-../01_data/sassafras_samtools_HiFI_reads.fq
+sbatch run_gfa2fasta.qsh
 ```
 
-# Install Conda
-1. Go to [this page](https://docs.conda.io/projects/conda/en/latest/user-guide/install/linux.html) and download the Miniconda bash script in your home directory.
+5. Finally, we used BBmap to generate some basic stats.
 ```
-wget https://repo.anaconda.com/miniconda/Miniconda3-py39_4.12.0-Linux-x86_64.sh
+nano run_bbmap.qsh
+
+#!/bin/bash
+#SBATCH --job-name=run_bbmap_stats
+#SBATCH --nodes=1
+#SBATCH --ntasks=10
+#SBATCH --mem=10G
+#SBATCH -A ACF-UTK0032
+#SBATCH --partition=campus
+#SBATCH --qos=campus
+#SBATCH --time=1:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=lwy647@vols.utk.edu
+
+eval "$(conda shell.bash hook)"
+
+conda activate bbmap
+
+# get stats
+
+# hap1
+/nfs/home/lwy647/.conda/envs/bbmap/bin/stats.sh -Xmx20g \
+in=sassafrass_v1.0_s55.hic.hap1.p_ctg.fasta \
+> sassafrass_v1.0_s55.hic.hap1.p_ctg.stats.txt
+
+# hap2
+/nfs/home/lwy647/.conda/envs/bbmap/bin/stats.sh -Xmx20g \
+in=sassafrass_v1.0_s55.hic.hap2.p_ctg.fasta \
+> sassafrass_v1.0_s55.hic.hap2.p_ctg.stats.txt
+
+# primary
+/nfs/home/lwy647/.conda/envs/bbmap/bin/stats.sh -Xmx20g \
+in=sassafrass_v1.0_s55.hic.p_ctg.fasta \
+> sassafrass_v1.0_s55.hic.p_ctg.stats.txt
 ```
 
-2. Run script
 ```
-bash Miniconda3-py39_4.12.0-Linux-x86_64.sh
+sbatch run_bbmap.qsh
 ```
 
-3. Conda should be installed. You need to now log out then back in. In order to correctly use Bioconda, run these commands (you have to run these just once.
+## 3. Hifiasm: tetraploid
+
+Directory: `/lustre/isaac/proj/UTK0032/EPP_531_AppliedGenomeAnalytics/analysis/03_hifiasm_polyploid`
+
+1. Link raw data.
 ```
-conda config --add channels defaults
-conda config --add channels bioconda
-conda config --add channels conda-forge
-conda config --set channel_priority strict
+../../raw_data/Hi-C/results/salbidum01_1334140/Hi-C/salbidum01_1334141_S3HiC_R*.fastq.gz
+../../raw_data/PacBioHiFi/sassafras_HiFI_reads.fq
+```
+
+2. Retry assemblies using tetraploid parameters. Here, I ran an initial test with default settings, then followed up with adjusted parameters based on the initial tetraploid assembly test. For the test run...
+
+```
+nano run_hifiasm.qsh
+
+#!/bin/bash
+#SBATCH --job-name=hifiasm
+#SBATCH --nodes=1
+#SBATCH --ntasks=40
+#SBATCH --mem=400G
+#SBATCH -A ACF-UTK0032
+#SBATCH --partition=condo-ut-genomics
+#SBATCH --qos=genomics
+#SBATCH --time=168:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=zsmith10@vols.utk.edu
+#SBATCH -o %x_%A_%a.out
+#SBATCH -e %x_%A_%a.err
+
+eval "$(conda shell.bash hook)"
+conda activate hifiasm
+
+hifi_reads=sassafras_HiFi_reads.fq
+hic_r1=salbidum01_1334141_S3HiC_R1.fastq.gz
+hic_r2=salbidum01_1334141_S3HiC_R2.fastq.gz
+outfile=sassafrass_v1.1_4n
+
+echo "HiFi Reads: $hifi_reads"
+echo "HiC Read 1: $hic_r1"
+echo "HiC Read 2: $hic_r2"
+
+hifiasm \
+        -o ${outfile}_s55_4n \
+        -t 30 \
+        --hg-size 900m \
+       --n-hap 4 \
+        --h1 $hic_r1 \
+        --h2 $hic_r2 \
+        $hifi_reads \
+        >& hifiasm_sassafrass_s55_4n.log
+```
+
+```
+sbatch run_hifiasm.qsh
+```
+
+3. I then used the unitig assembly to refine the genome size and adjusted down the -s parameter due to uneven haplotype size estimates (from 800-900 Mb). The estimated haploid genome size based on the unitig assembly is: ~3.547 Gb / 4 haplotypes = ~887Mb
+
+```
+nano run_hifiasm.qsh
+
+#!/bin/bash
+#SBATCH --job-name=hifiasm
+#SBATCH --nodes=1
+#SBATCH --ntasks=40
+#SBATCH --mem=400G
+#SBATCH -A ACF-UTK0032
+#SBATCH --partition=condo-ut-genomics
+#SBATCH --qos=genomics
+#SBATCH --time=168:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=zsmith10@vols.utk.edu
+#SBATCH -o %x_%A_%a.out
+#SBATCH -e %x_%A_%a.err
+
+eval "$(conda shell.bash hook)"
+conda activate hifiasm
+
+hifi_reads=sassafras_HiFi_reads.fq
+hic_r1=salbidum01_1334141_S3HiC_R1.fastq.gz
+hic_r2=salbidum01_1334141_S3HiC_R2.fastq.gz
+outfile=sassafrass_v1.1_4n
+
+echo "HiFi Reads: $hifi_reads"
+echo "HiC Read 1: $hic_r1"
+echo "HiC Read 2: $hic_r2"
+
+hifiasm \
+        -o ${outfile}_s40_4n \
+        -t 40 \
+        -s 0.40 \
+        --hg-size 887m \
+        --n-hap 4 \
+        --h1 $hic_r1 \
+        --h2 $hic_r2 \
+        $hifi_reads \
+        >& hifiasm_sassafrass_s40_4n.log
+
+hifiasm \
+        -o ${outfile}_s45_4n \
+        -t 40 \
+        -s 0.45 \
+        --hg-size 887m \
+        --n-hap 4 \
+        --h1 $hic_r1 \
+        --h2 $hic_r2 \
+        $hifi_reads \
+        >& hifiasm_sassafrass_s45_4n.log
+
+hifiasm \
+        -o ${outfile}_s50_4n \
+        -t 40 \
+        -s 0.50 \
+        --hg-size 887m \
+        --n-hap 4 \
+        --h1 $hic_r1 \
+        --h2 $hic_r2 \
+        $hifi_reads \
+        >& hifiasm_sassafrass_s50_4n.log
+```
+
+```
+sbatch run_hifiasm.qsh
+```
+
+4. We then converted the GFA files to FASTA format with gfatools. The normal awk way that we convert these GFAs to FASTA does not work properly.
+```
+nano run_gfa2fasta.qsh
+
+
+for file in *.gfa
+do
+    outfile=$(basename $file | sed 's/.gfa/.fasta')
+    gfatools \
+        gfa2fa \
+        $file \
+        $outfile
+done
+```
+
+```
+sbatch run_gfa2fasta.qsh
+```
+
+5. Finally, we used BBmap to generate some basic stats.
+```
+nano run_bbmap.qsh
+
+#!/bin/bash
+#SBATCH --job-name=run_bbmap_stats
+#SBATCH --nodes=1
+#SBATCH --ntasks=10
+#SBATCH --mem=10G
+#SBATCH -A ACF-UTK0032
+#SBATCH --partition=campus
+#SBATCH --qos=campus
+#SBATCH --time=1:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=lwy647@vols.utk.edu
+
+eval "$(conda shell.bash hook)"
+conda activate bbmap
+
+# get stats
+
+for file in *hic*.fasta
+do
+    outfile=$(basename $file | sed 's/.fasta/.stats.txt/')
+
+    /nfs/home/lwy647/.conda/envs/bbmap/bin/stats.sh -Xmx20g \
+    in=$file \
+    > $outfile
+done
+```
+
+```
+sbatch run_bbmap.qsh
 ```
