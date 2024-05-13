@@ -1,5 +1,10 @@
 # Final Project: _Franklinia alatamaha_ ORG.One Assemblies
 ## Zane Smith & Shade Niece
+
+Reference picture: https://www.gardenia.net/plant/franklinia-alatamaha
+![image](https://github.com/ShadeNiece/EPP531_AppliedGenomeAnalytics_Niece/assets/115371111/bb695ac5-8ee8-4628-b74d-f6882bacef32)
+
+
 ## Important Links:
 * Project Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia`
 * Link to [project manuscript](https://docs.google.com/document/d/1NmDOv0MZUVtPatbTOfaxIFEl_YXEmSH8XHpirv1W3TA/edit).
