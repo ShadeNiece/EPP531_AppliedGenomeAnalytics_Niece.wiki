@@ -57,7 +57,7 @@ Assessing Completeness
 BUSCO
 ```
 
-SyRi: Visualizing the genome
+## SyRi: Visualizing the genome
 Make a new directory
 ```
 mkdir syri
