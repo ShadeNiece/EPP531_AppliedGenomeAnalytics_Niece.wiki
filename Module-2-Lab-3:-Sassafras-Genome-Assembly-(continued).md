@@ -47,7 +47,7 @@ Make directory to hold organelle genomes
 
 Map your assembly to the chloroplast genome
 ```
-minimap2 -t 5 -x asm5 c.camphora_mitochondria.fasta sassafrass_v1.0_s55_4n.hic.p_ctg.fasta > Alignment.paf
+minimap2 -t 5 -x asm5 s.albidum_chloroplast.fasta sassafrass_v1.0_s55_4n.hic.p_ctg.fasta > sassafras_s.albidum_chloroplast_alignment.paf
 ```
 
 Copy the following python scripts to the current directory
@@ -58,13 +58,34 @@ cp /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/Busco/remove_contigs_by_nam
 
 Find the list of mapping scaffolds
 ```
-python3 find_scaffolds_by_paf_coverage.py Alignment.paf > Alignment_list.txt
+python3 find_scaffolds_by_paf_coverage.py sassafras_s.albidum_chloroplast_alignment.paf > sassafras_s.albidum_chloroplast_alignment_list.txt
 ```
 
 Remove the mapping contigs
 ```
-python remove_contigs_by_name.py Alignment_list.txt sassafrass_v1.0_s55_4n.hic.p_ctg.fasta
-mv sassafrass_v1.0_s55_4n.hic.p_ctg-CP_filtered.fasta
+python remove_contigs_by_name.py sassafras_s.albidum_chloroplast_alignment_list.txt sassafrass_v1.0_s55_4n.hic.p_ctg.fasta
+mv sassafrass_v1.0_s55_4n.hic.p_ctg.fasta sassafrass_v1.0_s55_4n.hic.p_ctg-CP_filtered.fasta
 ```
 
-Use filtered fasta to remove mitochondrial sequences and rerun BUSCO.
+Use filtered fasta to remove mitochondrial sequences and rerun BUSCO:
+
+Map your assembly to the chloroplast genome
+```
+minimap2 -t 5 -x asm5 c.camphora_mitochondria.fasta sassafrass_v1.0_s55_4n.hic.p_ctg.fasta > sassafras_c.camphora_mitochondria_alignment.paf
+```
+
+Find the list of mapping scaffolds
+```
+python3 find_scaffolds_by_paf_coverage.py sassafras_c.camphora_mitochondria_alignment.paf > sassafras_c.camphora_mitochondria_alignment_list.txt
+```
+
+Remove the mapping contigs
+```
+python remove_contigs_by_name.py sassafras_c.camphora_mitochondria_alignment_list.txt sassafrass_v1.0_s55_4n.hic.p_ctg.fasta
+mv sassafrass_v1.0_s55_4n.hic.p_ctg.fasta sassafrass_v1.0_s55_4n.hic.p_ctg-CP_MT_filtered.fasta
+```
+
+Rerun BUSCO on cleaned fasta
+```
+singularity exec -B $PWD /sphinx_local/images/ezlabgva-busco-v5.6.1_cv1.img busco -i sassafrass_v1.0_s55_4n.hic.p_ctg-CP_MT_filtered.fasta -m genome -l embryophyta -c 5 -o busco_results
+```
